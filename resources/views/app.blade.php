@@ -17,7 +17,7 @@
         <meta name="twitter:card" content="summary_large_image">
         <script type="application/ld+json">
             {
-                "@context": "https://schema.org",
+                "@@context": "https://schema.org",
                 "@type": "Organization",
                 "name": "FurniSync",
                 "url": @json(url('/')),
