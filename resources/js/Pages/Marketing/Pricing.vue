@@ -1,4 +1,7 @@
 <template>
+  <Head title="FurniSync Pricing | Plans for Furniture Retailers">
+    <meta name="description" content="Explore FurniSync plans for furniture retailers. Choose tools for inventory, branches, ecommerce, procurement, delivery, and finance as your business grows." />
+  </Head>
   <div class="min-h-screen">
     <TopNav />
 
@@ -117,7 +120,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { router } from '@inertiajs/vue3'
+import { Head, router } from '@inertiajs/vue3'
 import TopNav from '@/Components/MarketingHeader.vue'
 import MarketingFooter from '@/Components/MarketingFooter.vue'
 import axiosClient from '@/axios'

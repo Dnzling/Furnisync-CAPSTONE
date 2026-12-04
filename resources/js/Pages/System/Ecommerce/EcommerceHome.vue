@@ -1,4 +1,7 @@
 <template>
+    <Head title="FurniSync | Discover Furniture from Local Stores">
+        <meta name="description" content="Discover furniture from trusted local stores on FurniSync. Browse real-time availability, compare products, and explore interactive 3D previews." />
+    </Head>
     <div class="space-y-14 pb-8 sm:space-y-20">
         <section
             class="relative hidden overflow-hidden rounded-[2rem] bg-[#f56617] px-6 py-8 text-white shadow-xl shadow-orange-200/60 sm:block sm:px-10 sm:py-12 lg:min-h-[430px] lg:px-14"
@@ -566,6 +569,7 @@
 </template>
 
 <script setup lang="ts">
+import { Head } from '@inertiajs/vue3'
 import { defineAsyncComponent, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import EcommerceMobileWrapper from '@/Layouts/EcommerceMobileWrapper.vue'

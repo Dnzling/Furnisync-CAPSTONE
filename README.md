@@ -4,6 +4,12 @@
 
 FurniSync is a furniture retail and operations management platform. It brings store operations, inventory, purchasing, sales, fulfillment, finance, and customer-facing ecommerce into one system, with access tailored to each user's role and responsibilities.
 
+## Accounts
+**Customer:** customer
+
+
+
+
 ## What the system supports
 
 - **Store and account administration:** manage stores, branches, staff access, permissions, settings, and verification workflows.

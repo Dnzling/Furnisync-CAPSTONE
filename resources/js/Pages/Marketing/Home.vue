@@ -1,5 +1,9 @@
 <template>
-  <Head title="Home" />
+  <Head title="FurniSync | Furniture Retail Management Platform">
+    <meta name="description" content="Run your furniture business with FurniSync. Manage inventory, branches, procurement, ecommerce, POS, delivery, returns, employees, and finance in one platform." />
+    <meta property="og:title" content="FurniSync | Furniture Retail Management Platform" />
+    <meta property="og:description" content="Furniture-first software for inventory, branches, procurement, ecommerce, POS, delivery, and finance." />
+  </Head>
   <div class="min-h-screen bg-[#fff7ed] text-slate-900">
     <TopNav />
 

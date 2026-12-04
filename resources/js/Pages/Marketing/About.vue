@@ -1,5 +1,7 @@
 <template>
-  <Head title="About" />
+  <Head title="About FurniSync | Furniture Business Software">
+    <meta name="description" content="Learn how FurniSync helps furniture retailers connect store operations, inventory, procurement, delivery, finance, and online shopping." />
+  </Head>
   <div class="min-h-screen bg-gradient-to-b from-white via-orange-50/20 to-slate-50 text-slate-900">
     <TopNav />
 

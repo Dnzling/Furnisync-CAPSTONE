@@ -6,8 +6,54 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use Inertia\Inertia;
 use App\Http\Middleware\VerifyCsrfToken;
+use App\Models\ProductCatalog\Product;
+use App\Models\Store\Store;
+
+Route::get('/robots.txt', function () {
+    $sitemap = URL::to('/sitemap.xml');
+
+    return response("User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /dashboard\nDisallow: /admin/\nDisallow: /store/\nDisallow: /system/\nDisallow: /supplier-portal/\nSitemap: {$sitemap}\n", 200, [
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'Cache-Control' => 'public, max-age=3600',
+    ]);
+})->name('seo.robots');
+
+Route::get('/sitemap.xml', function () {
+    $paths = [
+        '/', '/business', '/business/about', '/business/pricing', '/subscription-plans',
+        '/shop', '/categories', '/new-products', '/trending', '/stores', '/wholesale',
+        '/legal/privacy-policy', '/legal/returns-refunds', '/legal/terms-and-conditions',
+        '/job-portal',
+    ];
+
+    $urls = collect($paths)->map(fn (string $path) => ['loc' => URL::to($path)]);
+
+    $storeIds = Store::query()->acceptingNewSales()->orderBy('id')->limit(4900)->pluck('id');
+    $productIds = Product::query()
+        ->where('product_type', 'finished_good')
+        ->where('is_active', true)
+        ->whereNull('deleted_at')
+        ->whereHas('store', fn ($query) => $query->acceptingNewSales())
+        ->whereHas('inventory', fn ($query) => $query->sellableInEcommerce()
+            ->where('quantity_available', '>', 0)
+            ->whereIn('stock_status', ['in_stock', 'low_stock']))
+        ->orderBy('id')->limit(40000)->pluck('id');
+
+    $urls = $urls->concat($storeIds->flatMap(fn ($storeId) => [
+        ['loc' => URL::to('/stores/' . $storeId)],
+        ['loc' => URL::to('/stores/' . $storeId . '/products')],
+    ]))->concat($productIds->map(fn ($productId) => [
+        'loc' => URL::to('/products/' . $productId),
+    ]));
+
+    return response()->view('seo.sitemap', ['urls' => $urls], 200, [
+        'Content-Type' => 'application/xml; charset=UTF-8',
+        'Cache-Control' => 'public, max-age=3600',
+    ]);
+})->name('seo.sitemap');
 
 
 Route::middleware('auth')->prefix('stores/{store}')->group(function () {
